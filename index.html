@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>С Новым годом!</title>
 <style>
   * { box-sizing: border-box; }
@@ -103,6 +104,69 @@
     top: -22px; right: 10px;
     font-size: 20px;
   }
+  .piano .mandarins {
+    position: absolute;
+    top: -20px; left: 6px;
+    font-size: 15px;
+  }
+
+  /* венок над пианино */
+  .wreath {
+    position: fixed;
+    bottom: calc(22vh + 120px);
+    left: 208px;
+    width: 64px; height: 64px;
+    border: 14px solid #2e6f4a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px #1c4631, inset 0 0 0 3px #1c4631;
+    z-index: 2;
+  }
+  .wreath::before {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border-radius: 50%;
+    border: 5px dotted #c62828;
+  }
+  .wreath::after {
+    content: "🎀";
+    position: absolute;
+    bottom: -22px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+  }
+
+  /* окно с ночным небом */
+  .window {
+    position: fixed;
+    top: 16vh; right: 24%;
+    width: 120px; height: 140px;
+    background:
+      radial-gradient(circle at 70% 25%, #fff3a0 0 10px, transparent 11px),
+      radial-gradient(circle at 20% 60%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 45% 30%, #fff 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 75%, #fff 0 2px, transparent 3px),
+      #0d1b2a;
+    border: 8px solid #fff5e6;
+    box-shadow: 0 0 0 4px #b9a98a;
+    z-index: 1;
+  }
+  .window::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: 50%;
+    width: 6px;
+    transform: translateX(-50%);
+    background: #fff5e6;
+  }
+  .window::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 6px;
+    transform: translateY(-50%);
+    background: #fff5e6;
+  }
 
   .tree {
     position: fixed;
@@ -110,6 +174,41 @@
     font-size: 90px;
     z-index: 1;
     filter: drop-shadow(0 0 12px gold);
+  }
+
+  /* подарки под ёлкой */
+  .gifts {
+    position: fixed;
+    bottom: 22vh;
+    right: calc(10% + 95px);
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    z-index: 2;
+  }
+  .gift {
+    border: 3px solid rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .gift::before {
+    content: "";
+    position: absolute;
+    top: -9px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height: 6px;
+    background: #d4af37;
+  }
+  .gift.red {
+    width: 36px; height: 30px;
+    background: linear-gradient(90deg, transparent 40%, #d4af37 40% 60%, transparent 60%), #b71c1c;
+  }
+  .gift.green {
+    width: 28px; height: 42px;
+    background: linear-gradient(90deg, transparent 40%, #fff5e6 40% 60%, transparent 60%), #2e6f4a;
+  }
+  .gift.blue {
+    width: 24px; height: 22px;
+    background: linear-gradient(90deg, transparent 40%, #d4af37 40% 60%, transparent 60%), #3f6fb5;
   }
 
   .flags {
@@ -129,6 +228,51 @@
   .flags span:nth-child(odd) { border-top-color: #d4af37; }
   .flags span:nth-child(even) { border-top-color: #8B0000; }
 
+  /* гирлянда из лампочек */
+  .bulbs {
+    position: fixed;
+    top: 34px; left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    z-index: 3;
+  }
+  .bulb {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    animation: twinkle 1s infinite alternate;
+  }
+
+  /* ёлочные шары на ниточках */
+  .ornaments {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .ornament {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+    animation: swing 3s ease-in-out infinite alternate;
+  }
+  .ornament .string {
+    width: 2px;
+    background: #d4af37;
+  }
+  .ornament .ball {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    box-shadow: inset -5px -5px 0 rgba(0,0,0,0.25), inset 4px 4px 0 rgba(255,255,255,0.3);
+  }
+  @keyframes swing {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+  }
+
   @keyframes twinkle {
     from { opacity: 0.4; }
     to { opacity: 1; }
@@ -140,6 +284,7 @@
     border-radius: 6px;
     padding: 40px;
     max-width: 440px;
+    margin: 0 16px;
     box-shadow: 0 0 30px rgba(0,0,0,0.6);
     animation: fadeIn 1s ease-in-out;
     position: relative;
@@ -202,6 +347,12 @@
   }
   @keyframes fall { to { transform: translateY(110vh); } }
   .garland { font-size: 1.2em; letter-spacing: 6px; margin-bottom: 12px; color: #d4af37; }
+
+  /* на телефонах прячем часть декора, чтобы не было тесно */
+  @media (max-width: 700px) {
+    .window, .wreath, .gifts { display: none; }
+    .card { padding: 30px 20px; }
+  }
 </style>
 </head>
 <body>
@@ -210,6 +361,9 @@
   <div class="flags">
     <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
   </div>
+  <div class="bulbs" id="bulbs"></div>
+  <div class="ornaments" id="ornaments"></div>
+  <div class="window"></div>
   <div class="floor"></div>
   <div class="carpet"></div>
 
@@ -219,8 +373,15 @@
     <div class="lamp-pole"></div>
     <div class="lamp-base"></div>
   </div>
+  <div class="wreath"></div>
   <div class="piano">
+    <div class="mandarins">🍊🍊</div>
     <div class="candle">🕯️</div>
+  </div>
+  <div class="gifts">
+    <div class="gift green"></div>
+    <div class="gift red"></div>
+    <div class="gift blue"></div>
   </div>
   <div class="tree">🎄</div>
 
@@ -228,7 +389,7 @@
     <div class="garland">🟢🔴🟡🔴🟢</div>
     <h1>С наступающим праздником! 🎄</h1>
     <p>Представься, чтобы получить персональное поздравление от нашей команды:</p>
-    <input type="text" id="nameInput" placeholder="Твоё имя">
+    <input type="text" id="nameInput" placeholder="Твоё имя" onkeydown="if (event.key === 'Enter') showGreeting()">
     <br>
     <button onclick="showGreeting()">Получить поздравление</button>
   </div>
@@ -256,7 +417,7 @@
     "Желаем, чтобы счастье заходило без стука, как соседка за солью!",
     "Пусть всё плохое останется в старом году, а новый принесёт только поводы для улыбки!",
     "Желаем столько радости, сколько огней на новогодней ёлке!",
-    "Пусть в этом году всё получится с первого раза — ну, или хотя бы со второго!"
+    "Пусть в этом году всё получится с первого раза — ну, или хотя бы со второго!",
     "Пусть дедлайны будут мягкими, как свежий снег, а отпуск — длинным, как новогодние каникулы в детстве!",
     "Желаем, чтобы все созвоны можно было заменить одним письмом, а все письма — одним «спасибо, всё супер»!",
     "Пусть кофе всегда будет горячим, а задачи — понятными с первого прочтения!",
@@ -305,6 +466,7 @@
     document.getElementById('greetingCard').classList.remove('hidden');
   }
 
+  // огоньки на шторе
   const curtain = document.getElementById('curtain');
   for (let i = 0; i < 10; i++) {
     const light = document.createElement('div');
@@ -315,6 +477,41 @@
     curtain.appendChild(light);
   }
 
+  // гирлянда из разноцветных лампочек
+  const bulbColors = ['#ff5252', '#ffd740', '#69f0ae', '#40c4ff', '#ff80ab'];
+  const bulbs = document.getElementById('bulbs');
+  for (let i = 0; i < 24; i++) {
+    const bulb = document.createElement('div');
+    const color = bulbColors[i % bulbColors.length];
+    bulb.className = 'bulb';
+    bulb.style.background = color;
+    bulb.style.boxShadow = `0 0 8px 3px ${color}`;
+    bulb.style.animationDelay = (i % 3) * 0.35 + 's';
+    bulbs.appendChild(bulb);
+  }
+
+  // ёлочные шары на ниточках
+  const ballColors = ['#c62828', '#d4af37', '#2e7d32', '#3f6fb5', '#c62828', '#d4af37', '#2e7d32'];
+  const ornaments = document.getElementById('ornaments');
+  ballColors.forEach((color, i) => {
+    const ornament = document.createElement('div');
+    ornament.className = 'ornament';
+    ornament.style.animationDelay = (i * 0.4) + 's';
+
+    const string = document.createElement('div');
+    string.className = 'string';
+    string.style.height = (60 + (i % 3) * 25) + 'px';
+
+    const ball = document.createElement('div');
+    ball.className = 'ball';
+    ball.style.background = color;
+
+    ornament.appendChild(string);
+    ornament.appendChild(ball);
+    ornaments.appendChild(ornament);
+  });
+
+  // снег
   for (let i = 0; i < 35; i++) {
     const flake = document.createElement('div');
     flake.className = 'snow';
